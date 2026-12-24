@@ -1,0 +1,88 @@
+{% extends "corgi/base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="container step-section">
+    <h2>Как это работает</h2>
+    <div class="steps">
+        <div class="step">
+            <span class="step-number">
+                Шаг 1
+            </span>
+            <h3>
+                Найдите автомат
+            </h3>
+            <img src="{% static 'corgi/img/vending-machine.png' %}" alt="Метка на карте">
+        </div>
+        <div class="step">
+            <span class="step-number">
+                Шаг 2 
+            </span>
+            <h3>
+                Оплатите по QR коду
+            </h3>
+            <img src="{% static 'corgi/img/qr-code.png' %}" alt="Метка на карте">
+        </div>
+        <div class="step">
+            <span class="step-number">
+                Шаг 3
+            </span>
+            <h3>
+                Заберите свой товар
+            </h3>
+            <img src="{% static 'corgi/img/love.png' %}" alt="Метка на карте">
+        </div>        
+    </div>
+</section>
+
+<section id="map-section" class="container">
+    <h2>Где нас найти</h2>
+    <div id="map" style="width: 100%; height: 450px; border-radius: 8px;"></div>
+
+    {% if not locations %}
+        <p>Пока нет активных автоматов.</p>
+    {% endif %}
+</section>
+{{ locations_data|json_script:"locations-data" }}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const locations = JSON.parse(document.getElementById('locations-data').textContent);
+
+    // Центр по умолчанию — Ташкент
+    const map = L.map('map').setView([41.2995, 69.2401], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap',
+        maxZoom: 19,
+        referrerPolicy: 'strict-origin-when-cross-origin'
+    }).addTo(map);
+
+    // Экранирование текста, чтобы HTML из админки не ломал попап
+    function esc(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    const markers = locations.map(function (loc) {
+        let popup = '<b>' + esc(loc.name) + '</b><br>' + esc(loc.address);
+        if (loc.floor) popup += '<br>Этаж: ' + esc(loc.floor);
+        if (loc.opening_time && loc.closing_time) {
+            popup += '<br>Время работы: ' + loc.opening_time + '–' + loc.closing_time;
+        }
+        if (loc.description) popup += '<br><small>' + esc(loc.description) + '</small>';
+        if (loc.photo) popup += '<br><img src="' + encodeURI(loc.photo) + '" style="width:180px;margin-top:6px;border-radius:4px;">';
+
+        return L.marker([loc.lat, loc.lng]).addTo(map).bindPopup(popup);
+    });
+
+    // Подогнать масштаб так, чтобы были видны все точки
+    if (markers.length > 0) {
+        map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [40, 40], maxZoom: 15 });
+    }
+});
+</script>
+{% endblock %}

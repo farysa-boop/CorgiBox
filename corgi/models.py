@@ -1,0 +1,70 @@
+from django.db import models
+from django.core.validators import MinValueValidator, MaxValueValidator
+
+class Location(models.Model):
+    name = models.CharField('Название', max_length=100)
+    address = models.CharField('Адрес', max_length=200)
+    floor = models.CharField('Этаж', max_length=50, blank=True)
+    description = models.TextField('Описание', blank=True)
+    photo = models.ImageField('Фото', upload_to='locations/', blank=True, null=True)
+    latitude = models.FloatField('Широта', validators=[MinValueValidator(-90), MaxValueValidator(90)])
+    longitude = models.FloatField('Долгота', validators=[MinValueValidator(-180), MaxValueValidator(180)])
+    opening_time = models.TimeField('Время открытия', blank=True, null=True)
+    closing_time = models.TimeField('Время закрытия', blank=True, null=True)
+    is_active = models.BooleanField('Активна', default=True)
+    order = models.PositiveIntegerField('Порядок', default=0)
+
+    class Meta:
+        verbose_name = 'Локация'
+        verbose_name_plural = 'Локации'
+        ordering = ['order', 'name']
+
+    def __str__(self):
+        return f'{self.name} ({self.floor})' if self.floor else self.name
+
+
+class Product(models.Model):
+    name = models.CharField('Название', max_length=100)
+    description = models.TextField('Описание', blank=True)
+    price = models.DecimalField('Цена (сум)', max_digits=12, decimal_places=2)
+    photo = models.ImageField('Фото', upload_to='products/', blank=True, null=True)
+    is_available = models.BooleanField('В наличии', default=True)
+    order = models.PositiveIntegerField('Порядок', default=0)
+
+    class Meta:
+        verbose_name = 'Продукт'
+        verbose_name_plural = 'Продукты'
+        ordering = ['order', 'name']
+
+    def __str__(self):
+        return self.name 
+
+
+class Donation(models.Model):
+    organization = models.CharField('Организация', max_length=100)
+    amount = models.DecimalField('Сумма', max_digits=100, decimal_places=2)
+    date = models.DateField('Дата')
+
+    class Meta:
+        verbose_name = 'Пожертвование'
+        verbose_name_plural = 'Пожертвования'
+        ordering = ['-date']
+
+    def __str__(self):
+        return f'{self.organization} - {self.amount} ({self.date})'
+
+
+class SiteSettings(models.Model):
+    total_machines = models.PositiveIntegerField('Всего автоматов', default=0)
+    total_donated = models.PositiveIntegerField('Всего передано (сум)', default=0)
+    organizations_supported = models.PositiveIntegerField('Поддержано организаций', default=0)
+    last_donation_date = models.DateField('Последнее перечисление', blank=True, null=True)
+    donation_percent = models.PositiveIntegerField('Процент с покупки', default=1)
+
+    class Meta:
+        verbose_name = 'Настройки сайта'
+        verbose_name_plural = 'Настройки сайта'
+
+    def __str__(self):
+        return 'Настройки сайта'
+

@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>{% block title %}CorgiBox{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'corgi/css/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- карта -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>                                        
+        <div class="container header-inner">        
+            <a href="/" class="logo">
+                <img src="{% static 'corgi/img/logo.png' %}" alt="CorgiBox">
+                <span>CorgiBox</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'corgi:partners' %}" class="btn">Стать партнёрами</a></li>
+                    <li><a href="{% url 'corgi:products' %}">Товары</a></li>
+                    <li><a href="{% url 'corgi:about' %}">О нас</a></li>
+                </ul>
+            </nav>
+        </div>                              
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+<footer>
+    <div class="container footer-inner">
+        <div class="footer-about">
+            <a href="/" class="logo">
+                <img src="{% static 'corgi/img/logo.png' %}" alt="CorgiBox">
+                <span>CorgiBox</span>
+            </a>
+            <p>Средства гигиены в автоматах торговых и бизнес-центров Ташкента.</p>
+        </div>
+
+        <ul class="footer-links">
+            <li><a href="{% url 'corgi:partners' %}">Стать партнёрами</a></li>
+            <li><a href="{% url 'corgi:products' %}">Товары</a></li>
+            <li><a href="{% url 'corgi:about' %}">О нас</a></li>
+        </ul>
+
+        <div class="footer-contacts">
+            {# TODO: контакты от дяди #}
+            <p>Телефон: +998 __ ___ __ __</p>
+            <p>Telegram: @corgibox</p>
+        </div>
+    </div>
+
+    <p class="container footer-copy">© 2026 CorgiBox</p>
+</footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
