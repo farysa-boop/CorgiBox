@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from .models import Location
 
+from rest_framework.generics import ListAPIView
+from .serializers import LocationSerializer
 
 def index(request):
     locations = Location.objects.filter(is_active=True)
@@ -35,3 +37,8 @@ def products(request):
 
 def partners(request):
     return render(request, 'corgi/partners.html')
+
+
+class LocationListAPIView(ListAPIView):
+    queryset = Location.objects.filter(is_active=True)
+    serializer_class = LocationSerializer
