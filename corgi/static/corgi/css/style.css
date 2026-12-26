@@ -167,6 +167,70 @@ footer {
     border-color: var(--border);
 }
 
+/* ===== Кто за что овтечает ===== */
+.duties-section {
+    margin-top: 48px;
+    margin-bottom: 48px;
+}
+
+.duties {
+    display: flex;
+    gap: 24px;
+}
+
+.duti {
+    flex: 1;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.duti h3 {
+    color: var(--accent);
+}
+
+.duti:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Условия ===== */
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+}
+
+.terms-list {
+    flex: 2;                /* вдвое шире карточки */
+}
+
+.term {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.term p {
+    margin: 0;
+}
+
+.term-name {
+    width: 160px;
+    flex-shrink: 0;         /* не сжиматься */
+    font-weight: 700;
+}
+
+.contact-card {
+    flex: 1;
+    background-color: var(--surface);
+    border-left: 4px solid var(--accent);
+    padding: 24px;
+}
+
 /* ===== Телефон ===== */
 @media (max-width: 768px) {
     .header-inner {
