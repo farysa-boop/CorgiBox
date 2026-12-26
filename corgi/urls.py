@@ -9,4 +9,5 @@ urlpatterns = [
     path('products/', views.products, name='products'),
     path('partners/', views.partners, name='partners'),
     path('api/locations/', views.LocationListAPIView.as_view(), name='api-locations'),
+    path('api/products/', views.ProductListAPIView.as_view(), name='api-products')
 ]
