@@ -5,88 +5,21 @@
 {% endblock %}
 
 {% block content %}
-    <section class="container">
-        <h2>
-            Кто за что отвечает
-        </h2>
-        <div class="duties">
-            <div class="duti">
-                <h3>
-                    CorgiBox
-                </h3>
-                <p>
-                    Доставка, монтаж, подключение
-                </p>
-                <p>
-                    Закупка и пополнение товара
-                </p>
-                <p>
-                    Онлайн-контроль остатков в каждой ячейке
-                </p>
-                <p>
-                    Техническое обслуживание и ремонт
-                </p>
-                <p>
-                    Поддержка покупательниц: горячая линия и Telegram
-                </p>
-                <p>
-                    Демонтаж - за наш счёт
-                </p>
-            </div>
-            <div class="duti">
-                <h3>
-                    Торговый Центр
-                </h3>
-                <p>
-                    Место на стене в женской уборной для гостей(65,5 x 90см)
-                </p>
-                <p>
-                    Розетка 220В рядом с местом установки 
-                </p>
-                <p>
-                    Доступ нашего сотрудника для обслуживания в согласованное время
-                </p>
-                <p>
-                    Выбор уборных - на этажах с самым большим потоком посетительниц
-                </p>
-            </div>
-        </div>
-    </section>
 
-    <section class="container duties-section">
-    <h2>Условия</h2>
-    <div class="terms">
 
-        <div class="terms-list">
-            <div class="term">
-                <p class="term-name">Стоимость</p>
-                <p>Бесплатно: установка, наполнение, обслуживание и демонтаж — за счёт CorgiBox</p>
-            </div>
-            <div class="term">
-                <p class="term-name">Кто платит</p>
-                <p>Посетительница - По QR-коду, за каждую покупку</p>
-            </div>
-            <div class="term">
-                <p class="term-name">Запуск</p>
-                <p>В течении 7 дней после согласования места и подписания договора</p>
-            </div>
-            <div class="term">
-                <p class="term-name">Срок договора</p>
-                <p>Бессрочный</p>
-            </div>
-            <div class="term">
-                <p class="term-name">Дизайн в 3D</p>
-                <p>Варианты оформления аппарата: corgibox.uz/design</p>
-            </div>
-        </div>
+<section class="container duties-section">
+    <h2>Оставить заявку</h2>
 
-        <div class="contact-card">
-            <h3>Согласуем место и подпишем договор</h3>
-            <p><a href="tel:+998974043981">+998 97 404 39 81</a></p>
-            <p><a href="mailto:info@corgibox.uz">info@corgibox.uz</a></p>
-            <p><a href="https://t.me/corgibox_bot">@corgibox_bot</a></p>
-        </div>
+    {% for message in messages %}
+        <p class="success">{{ message }}</p>
+    {% endfor %}
 
-    </div>
+    <form method="post" class="application-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Отправить</button>
+    </form>
 </section>
+
+
 {% endblock %}

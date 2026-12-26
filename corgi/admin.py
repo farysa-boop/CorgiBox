@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django import forms
-from .models import Location, Product, Donation, SiteSettings
+from .models import Location, Product, Donation, SiteSettings, Application
 
 
 # ЛОКАЦИИ (с картой)
@@ -82,3 +82,11 @@ class SiteSettingsAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+# ЗАЯВКИ
+
+@admin.register(Application)
+class ApplicationAdmin(admin.ModelAdmin):
+    list_display = ['date', 'name', 'company', 'phone']
+    list_filter = ['company']

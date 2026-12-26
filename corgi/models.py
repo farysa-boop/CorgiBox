@@ -1,5 +1,33 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.forms import ModelForm
+
+CompanyChoices = {
+    "Mall": "Торговый центр",
+    "University": "Университет",
+    "Office": "Офис",
+    "BusinessCenter": "Бизнес центр",
+    "Else": "другое"
+}
+
+
+class Application(models.Model):
+    name = models.CharField('Название', max_length=100)
+    address = models.CharField('Адрес', max_length=200)
+    company = models.CharField(max_length=100, choices=CompanyChoices)
+    phone = models.CharField('номер телефона', max_length=50)
+    date = models.DateTimeField('дата и время', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Заявка'
+        verbose_name_plural = 'Заявки'
+        ordering = ['-date']
+
+    def __str__(self):
+        return f'{self.name} ({self.phone})'
+
+
+
 
 class Location(models.Model):
     name = models.CharField('Название', max_length=100)

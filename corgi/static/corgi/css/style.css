@@ -231,6 +231,57 @@ footer {
     padding: 24px;
 }
 
+/* ===== Форма заявки ===== */
+.application-form {
+    max-width: 480px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.application-form p {
+    margin: 0 0 20px;
+}
+
+.application-form label {
+    display: block;            /* подпись над полем, а не сбоку */
+    margin-bottom: 8px;
+    color: var(--muted);
+}
+
+.application-form input,
+.application-form select {
+    width: 100%;
+    box-sizing: border-box;    /* отступы внутри ширины, поле не вылезет */
+    padding: 12px;
+    font: inherit;             /* иначе шрифт будет системный */
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.application-form input:focus,
+.application-form select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.application-form .btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.success {
+    color: var(--accent);
+    font-weight: 600;
+}
+
 /* ===== Телефон ===== */
 @media (max-width: 768px) {
     .header-inner {
