@@ -43,13 +43,13 @@
         <p>Пока нет активных автоматов.</p>
     {% endif %}
 </section>
-{{ locations_data|json_script:"locations-data" }}
 {% endblock %}
 
 {% block extra_js %}
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const locations = JSON.parse(document.getElementById('locations-data').textContent);
+document.addEventListener('DOMContentLoaded', async function () {
+    const response = await fetch('/api/locations/');
+    const locations = await response.json();
 
     // Центр по умолчанию — Ташкент
     const map = L.map('map').setView([41.2995, 69.2401], 12);
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (loc.description) popup += '<br><small>' + esc(loc.description) + '</small>';
         if (loc.photo) popup += '<br><img src="' + encodeURI(loc.photo) + '" style="width:180px;margin-top:6px;border-radius:4px;">';
 
-        return L.marker([loc.lat, loc.lng]).addTo(map).bindPopup(popup);
+        return L.marker([loc.latitude, loc.longitude]).addTo(map).bindPopup(popup);
     });
 
     // Подогнать масштаб так, чтобы были видны все точки
