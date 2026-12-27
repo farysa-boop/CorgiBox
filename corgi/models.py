@@ -10,9 +10,9 @@ CompanyChoices = {
 }
 
 HelpChoices = {
-    "One": "Оплата прошла но автомат не выдал товар",
-    "Two": "Не могу оплатить: Ошибка QR-оплаты",
-    "Three": "Аппарат выключен",
+    "not_dispensed": "Оплата прошла но автомат не выдал товар",
+    "payment_error": "Не могу оплатить: Ошибка QR-оплаты",
+    "machine_off": "Аппарат выключен",
     "Else": "Другая проблемма"
 }
 
@@ -21,6 +21,7 @@ class Help(models.Model):
     address = models.CharField('Адрес', max_length=200)
     phone = models.CharField('номер телефона', max_length=50)
     date = models.DateTimeField('дата и время', auto_now_add=True)
+    comment = models.TextField('Комментарий', blank=True)
 
     class Meta:
         verbose_name = 'Поддержка'

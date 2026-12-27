@@ -10,4 +10,4 @@ class ApplicationForm(ModelForm):
 class HelpForm(ModelForm):
     class Meta:
         model = Help
-        fields = ['what_happened', 'address', 'phone']
+        fields = ['what_happened', 'address', 'phone', 'comment']

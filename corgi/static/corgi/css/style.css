@@ -233,6 +233,7 @@ footer {
 
 /* ===== Форма заявки ===== */
 .application-form {
+    margin-top: 24px;
     max-width: 480px;
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -251,7 +252,8 @@ footer {
 }
 
 .application-form input,
-.application-form select {
+.application-form select,
+.application-form textarea {
     width: 100%;
     box-sizing: border-box;    /* отступы внутри ширины, поле не вылезет */
     padding: 12px;
@@ -263,9 +265,15 @@ footer {
 }
 
 .application-form input:focus,
-.application-form select:focus {
+.application-form select:focus,
+.application-form textarea:focus {
     outline: none;
     border-color: var(--accent);
+}
+
+.application-form textarea {
+    height: 120px;
+    resize: vertical;    /* тянуть можно только вниз, вширь не вылезет */
 }
 
 .application-form .btn {
@@ -307,6 +315,10 @@ footer {
     font-size: 18px;
     line-height: 1.6;
     color: var(--muted);
+}
+
+.about-text .btn {
+    margin-top: 24px;
 }
 
 .about-hero img {
@@ -353,6 +365,31 @@ html {
 .cta p {
     margin: 0;
     color: var(--muted);
+}
+
+/* ===== Снег ===== */
+.snow {
+    position: fixed;          /* висит над экраном, не прокручивается */
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;     /* клики проходят сквозь снег */
+    z-index: 1000;
+}
+
+.snow span {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to { transform: translate(40px, 105vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snow { display: none; }  /* кто отключил анимации, тому без снега */
 }
 
 /* ===== Телефон ===== */
