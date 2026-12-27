@@ -429,6 +429,12 @@ html {
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
+        gap: 16px;            
+        font-size: 14px; 
+    }
+    
+    nav .btn {
+        padding: 8px 12px;      /* кнопка чуть уже */
     }
 
     .steps {
