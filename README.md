@@ -6,6 +6,9 @@
 
 > Проект в разработке.
 
+<img width="1917" height="902" alt="изображение_6928aac5a695f946" src="https://github.com/user-attachments/assets/e3a65783-9259-4c1e-b3d4-ff1b0260dd7d" />
+
+
 ## Возможности
 
 - **Карта автоматов** на Leaflet, точки загружаются через API
