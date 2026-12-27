@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django import forms
-from .models import Location, Product, Donation, SiteSettings, Application
+from .models import Location, Help, Donation, SiteSettings, Application
 
 
 # ЛОКАЦИИ (с картой)
@@ -51,14 +51,17 @@ class LocationAdmin(admin.ModelAdmin):
         )
 
 
-# ТОВАРЫ
 
-@admin.register(Product)
-class ProductAdmin(admin.ModelAdmin):
-    list_display = ['name', 'price', 'is_available', 'order']
-    list_editable = ['price', 'is_available', 'order']
-    list_filter = ['is_available']
-    search_fields = ['name']
+
+# ПОДДЕРЖКА
+
+@admin.register(Help)
+class HelpAdmin(admin.ModelAdmin):
+    list_display = ['date', 'what_happened', 'address', 'phone']
+    list_filter = ['what_happened', 'date']
+    search_fields = ['address', 'phone']
+    readonly_fields = ['date']
+    ordering = ['-date']
 
 
 

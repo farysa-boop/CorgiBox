@@ -1,6 +1,5 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.forms import ModelForm
 
 CompanyChoices = {
     "Mall": "Торговый центр",
@@ -9,6 +8,27 @@ CompanyChoices = {
     "BusinessCenter": "Бизнес центр",
     "Else": "другое"
 }
+
+HelpChoices = {
+    "One": "Оплата прошла но автомат не выдал товар",
+    "Two": "Не могу оплатить: Ошибка QR-оплаты",
+    "Three": "Аппарат выключен",
+    "Else": "Другая проблемма"
+}
+
+class Help(models.Model):
+    what_happened = models.CharField('Что случилось', max_length=150, choices=HelpChoices)
+    address = models.CharField('Адрес', max_length=200)
+    phone = models.CharField('номер телефона', max_length=50)
+    date = models.DateTimeField('дата и время', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Поддержка'
+        verbose_name_plural = 'Поддержки'
+
+    def __str__(self):
+        return self.what_happened
+
 
 
 class Application(models.Model):
@@ -51,21 +71,9 @@ class Location(models.Model):
         return f'{self.name} ({self.floor})' if self.floor else self.name
 
 
-class Product(models.Model):
-    name = models.CharField('Название', max_length=100)
-    description = models.TextField('Описание', blank=True)
-    price = models.DecimalField('Цена (сум)', max_digits=12, decimal_places=2)
-    photo = models.ImageField('Фото', upload_to='products/', blank=True, null=True)
-    is_available = models.BooleanField('В наличии', default=True)
-    order = models.PositiveIntegerField('Порядок', default=0)
 
-    class Meta:
-        verbose_name = 'Продукт'
-        verbose_name_plural = 'Продукты'
-        ordering = ['order', 'name']
 
-    def __str__(self):
-        return self.name 
+
 
 
 class Donation(models.Model):

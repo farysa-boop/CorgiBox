@@ -1,16 +1,57 @@
 {% extends "corgi/base.html" %}
+{% load static %}
 
-{% block title %}
-    CorgiBox - О нас 
-{% endblock %}
+{% block title %}CorgiBox - О нас{% endblock %}
 
 {% block content %}
-    <section class="container">
-        <h2>
-            заголовок
-        </h2>
-        <p>
-            слова о проекте
+<section class="container about-hero">
+    <div class="about-text">
+        <h1>Средства гигиены рядом, когда они нужны</h1>
+        <p class="lead">
+            CorgiBox — это автоматы в женских уборных Ташкента. Прокладки, пластыри,
+            резинки для волос: то, что бывает нужно срочно и чего не оказалось с собой.
         </p>
-    </section>
+    </div>
+</section>
+
+<section class="container about-section">
+    <h2>Зачем мы это делаем</h2>
+    <p>
+        Месячные могут начаться где угодно: в торговом центре, на паре, посреди рабочего дня.
+        И тогда приходится искать магазин, просить у незнакомых или уходить домой.
+    </p>
+    <p>Мы хотим, чтобы решить это было так же просто, как помыть руки с мылом.</p>
+    <blockquote class="quote">
+        Мы не хотим ломать традиции. Мы хотим убрать лишний стыд из того,
+        что происходит с половиной населения каждый месяц.
+    </blockquote>
+</section>
+
+<section class="container step-section">
+    <h2>Как мы работаем</h2>
+    <div class="steps">
+        <div class="step">
+            <h3>Берём всё на себя</h3>
+            <p>Сами устанавливаем, пополняем и ремонтируем автоматы</p>
+        </div>
+        <div class="step">
+            <h3>Следим онлайн</h3>
+            <p>Видим остатки в каждой ячейке и пополняем вовремя</p>
+        </div>
+        <div class="step">
+            <h3>Возвращаем деньги</h3>
+            <p>Оплата прошла, а товар не выпал? Проверим платёж и вернём</p>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div class="cta">
+        <div>
+            <h2>Хотите CorgiBox у себя?</h2>
+            <p>Ставим автоматы в торговых центрах, университетах, офисах и бизнес-центрах</p>
+        </div>
+        <a href="{% url 'corgi:partners' %}" class="btn">Оставить заявку</a>
+    </div>
+</section>
 {% endblock %}

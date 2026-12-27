@@ -1,9 +1,9 @@
 from .models import Location
-from .models import Product
+from .forms import HelpForm
 
 from rest_framework.generics import ListAPIView
 from .serializers import LocationSerializer
-from .serializers import ProductSerializer
+
 
 
 from django.shortcuts import render, redirect
@@ -33,14 +33,19 @@ def about(request):
     return render(request, 'corgi/about.html')
 
 
-def products(request):
-    return render(request, 'corgi/products.html')
+def help(request):
+    if request.method == 'POST':
+        form = HelpForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Спасибо! Мы скоро ответим.')
+            return redirect('corgi:help')
+    else:
+        form = HelpForm()
 
+    return render(request, 'corgi/help.html', {'form': form})
 
 class LocationListAPIView(ListAPIView):
     queryset = Location.objects.filter(is_active=True)
     serializer_class = LocationSerializer
 
-class ProductListAPIView(ListAPIView):
-    queryset = Product.objects.all()
-    serializer_class = ProductSerializer

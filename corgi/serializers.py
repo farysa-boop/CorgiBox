@@ -1,6 +1,5 @@
 from rest_framework import serializers
 from .models import Location
-from .models import Product
 
 class LocationSerializer(serializers.ModelSerializer):
     class Meta:
@@ -15,12 +14,3 @@ class LocationSerializer(serializers.ModelSerializer):
             'photo'
         ]
 
-class ProductSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Product
-        fields = [
-            'name',
-            'description',
-            'price',
-            'photo',
-        ]

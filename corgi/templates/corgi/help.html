@@ -1,0 +1,23 @@
+{% extends "corgi/base.html" %}
+
+{% block title %}CorgiBox - Поддержка{% endblock %}
+
+{% block content %}
+<section class="container duties-section">
+    <h2>Поддержка</h2>
+    <p class="lead">
+        Опишите проблему или напишите в нашего Telegram бота:
+        <a href="https://t.me/corgibox_bot">@corgibox_bot</a>
+    </p>
+
+    {% for message in messages %}
+        <p class="success">{{ message }}</p>
+    {% endfor %}
+
+    <form method="post" class="application-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Отправить</button>
+    </form>
+</section>
+{% endblock %}
