@@ -16,9 +16,36 @@ HelpChoices = {
     "Else": "Другая проблемма"
 }
 
+class Location(models.Model):
+    name = models.CharField('Название', max_length=100)
+    address = models.CharField('Адрес', max_length=200)
+    floor = models.CharField('Этаж', max_length=50, blank=True)
+    description = models.TextField('Описание', blank=True)
+    photo = models.ImageField('Фото', upload_to='locations/', blank=True, null=True)
+    latitude = models.FloatField('Широта', validators=[MinValueValidator(-90), MaxValueValidator(90)])
+    longitude = models.FloatField('Долгота', validators=[MinValueValidator(-180), MaxValueValidator(180)])
+    opening_time = models.TimeField('Время открытия', blank=True, null=True)
+    closing_time = models.TimeField('Время закрытия', blank=True, null=True)
+    is_active = models.BooleanField('Активна', default=True)
+    order = models.PositiveIntegerField('Порядок', default=0)
+
+    class Meta:
+        verbose_name = 'Локация'
+        verbose_name_plural = 'Локации'
+        ordering = ['order', 'name']
+
+    def __str__(self):
+        return f'{self.name} ({self.floor})' if self.floor else self.name
+
+    
+
 class Help(models.Model):
     what_happened = models.CharField('Что случилось', max_length=150, choices=HelpChoices)
-    address = models.CharField('Адрес', max_length=200)
+    address = models.ForeignKey(
+        Location, 
+        null=True, 
+        on_delete=models.SET_NULL
+    )
     phone = models.CharField('номер телефона', max_length=50)
     date = models.DateTimeField('дата и время', auto_now_add=True)
     comment = models.TextField('Комментарий', blank=True)
@@ -46,34 +73,6 @@ class Application(models.Model):
 
     def __str__(self):
         return f'{self.name} ({self.phone})'
-
-
-
-
-class Location(models.Model):
-    name = models.CharField('Название', max_length=100)
-    address = models.CharField('Адрес', max_length=200)
-    floor = models.CharField('Этаж', max_length=50, blank=True)
-    description = models.TextField('Описание', blank=True)
-    photo = models.ImageField('Фото', upload_to='locations/', blank=True, null=True)
-    latitude = models.FloatField('Широта', validators=[MinValueValidator(-90), MaxValueValidator(90)])
-    longitude = models.FloatField('Долгота', validators=[MinValueValidator(-180), MaxValueValidator(180)])
-    opening_time = models.TimeField('Время открытия', blank=True, null=True)
-    closing_time = models.TimeField('Время закрытия', blank=True, null=True)
-    is_active = models.BooleanField('Активна', default=True)
-    order = models.PositiveIntegerField('Порядок', default=0)
-
-    class Meta:
-        verbose_name = 'Локация'
-        verbose_name_plural = 'Локации'
-        ordering = ['order', 'name']
-
-    def __str__(self):
-        return f'{self.name} ({self.floor})' if self.floor else self.name
-
-
-
-
 
 
 
