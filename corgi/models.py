@@ -35,7 +35,7 @@ class Help(models.Model):
 class Application(models.Model):
     name = models.CharField('Название', max_length=100)
     address = models.CharField('Адрес', max_length=200)
-    company = models.CharField(max_length=100, choices=CompanyChoices)
+    company = models.CharField('Тип площадки', max_length=100, choices=CompanyChoices)
     phone = models.CharField('номер телефона', max_length=50)
     date = models.DateTimeField('дата и время', auto_now_add=True)
 

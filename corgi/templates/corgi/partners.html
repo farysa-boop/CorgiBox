@@ -14,11 +14,19 @@
         <p class="success">{{ message }}</p>
     {% endfor %}
 
-    <form method="post" class="application-form">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn">Отправить</button>
-    </form>
+    <div class="form-layout">
+        <form method="post" class="application-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Отправить</button>
+        </form>
+
+        <aside class="side-card">
+            <h3>Выберите дизайн автомата</h3>
+            <p>Посмотрите готовые варианты в 3D и подберите тот, что подойдёт вашему месту.</p>
+            <a href="https://design.corgibox.uz" target="_blank" rel="noopener" class="btn">Открыть конструктор</a>
+        </aside>
+    </div>
 </section>
 
 

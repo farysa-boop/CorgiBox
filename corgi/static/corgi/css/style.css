@@ -390,6 +390,32 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
     .snow { display: none; }  /* кто отключил анимации, тому без снега */
+    }
+
+
+/* ===== Форма и блок справа ===== */
+.form-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.form-layout .application-form {
+    flex: 1;
+    margin-top: 0;
+}
+
+.side-card {
+    flex: 1;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.side-card h3 {
+    margin-top: 0;        /* иначе сверху лишняя пустота */
+    color: var(--accent);
 }
 
 /* ===== Телефон ===== */
@@ -411,5 +437,25 @@ html {
 
     .footer-inner {
         flex-direction: column;
+    }
+        .form-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .about-hero {
+        flex-direction: column-reverse;
+        gap: 24px;
+        margin-top: 32px;
+        margin-bottom: 32px;
+    }
+
+    .about-text h1 {
+        font-size: 28px;
+    }
+
+    .cta {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
