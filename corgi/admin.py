@@ -59,7 +59,7 @@ class LocationAdmin(admin.ModelAdmin):
 class HelpAdmin(admin.ModelAdmin):
     list_display = ['date', 'what_happened', 'address', 'phone']
     list_filter = ['what_happened', 'date']
-    search_fields = ['address', 'phone']
+    search_fields = ['address__name', 'phone']
     readonly_fields = ['date']
     ordering = ['-date']
 

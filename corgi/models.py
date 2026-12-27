@@ -44,7 +44,8 @@ class Help(models.Model):
     address = models.ForeignKey(
         Location, 
         null=True, 
-        on_delete=models.SET_NULL
+        on_delete=models.SET_NULL,
+        verbose_name='Автомат'
     )
     phone = models.CharField('номер телефона', max_length=50)
     date = models.DateTimeField('дата и время', auto_now_add=True)
