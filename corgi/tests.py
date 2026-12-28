@@ -34,3 +34,18 @@ class ApplicationFormTests(TestCase):
 
         self.assertEqual(response.status_code, 302)
         self.assertEqual(Application.objects.count(), 1)
+
+
+    def test_application_without_phone_is_not_saved(self):
+        data = {
+            "name": "Mega Planet",
+            "address": "Ташкент, ул. Примерная, 1",
+            "company": "mall",    
+            "phone": "",         
+        }
+
+        response = self.client.post("/partners/", data)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Application.objects.count(), 0)
+        self.assertIn("phone", response.context["form"].errors)

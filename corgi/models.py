@@ -1,5 +1,11 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.validators import RegexValidator
+
+phone_validator = RegexValidator(
+    regex=r'^\+998\d{9}$',
+    message='Введите номер в формате +998901234567',
+)
 
 CompanyChoices = {
     "Mall": "Торговый центр",
@@ -47,7 +53,7 @@ class Help(models.Model):
         on_delete=models.SET_NULL,
         verbose_name='Автомат'
     )
-    phone = models.CharField('номер телефона', max_length=50)
+    phone = models.CharField('номер телефона', max_length=50, validators=[phone_validator])
     date = models.DateTimeField('дата и время', auto_now_add=True)
     comment = models.TextField('Комментарий', blank=True)
 
@@ -64,7 +70,7 @@ class Application(models.Model):
     name = models.CharField('Название', max_length=100)
     address = models.CharField('Адрес', max_length=200)
     company = models.CharField('Тип площадки', max_length=100, choices=CompanyChoices)
-    phone = models.CharField('номер телефона', max_length=50)
+    phone = models.CharField('номер телефона', max_length=50, validators=[phone_validator])
     date = models.DateTimeField('дата и время', auto_now_add=True)
 
     class Meta:
