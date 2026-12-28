@@ -14,7 +14,7 @@ class PagesTests(TestCase):
         response = self.client.get("/about/")
         self.assertEqual(response.status_code, 200)
 
-    def test_about_opens(self):
+    def test_partners_opens(self):
         response = self.client.get("/partners/")
         self.assertEqual(response.status_code, 200)
 
@@ -26,7 +26,7 @@ class ApplicationFormTests(TestCase):
         data = {
             "name": "Mega Planet",
             "address": "Ташкент, ул. Примерная, 1",
-            "company": venue,
+            "company": "Mall",
             "phone": "+998901234567",
         }
 
