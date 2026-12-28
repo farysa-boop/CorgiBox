@@ -40,7 +40,7 @@ class ApplicationFormTests(TestCase):
         data = {
             "name": "Mega Planet",
             "address": "Ташкент, ул. Примерная, 1",
-            "company": "mall",    
+            "company": "Mall",    
             "phone": "",         
         }
 

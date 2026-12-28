@@ -2,6 +2,11 @@ from django.forms import ModelForm
 from .models import Application
 from .models import Help
 
+def normalize_phone(phone):
+    for char in ' -()':
+        phone = phone.replace(char, '')
+    return phone
+
 class ApplicationForm(ModelForm):
     class Meta:
         model = Application
