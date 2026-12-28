@@ -1,5 +1,5 @@
 from django.test import TestCase
-
+from .models import Application
 
 class PagesTests(TestCase):
     def test_home_opens(self):
@@ -18,3 +18,19 @@ class PagesTests(TestCase):
         response = self.client.get("/partners/")
         self.assertEqual(response.status_code, 200)
 
+
+class ApplicationFormTests(TestCase):
+    def test_valid_application_is_saved(self):
+        venue = Application._meta.get_field("company").choices[0][0]
+
+        data = {
+            "name": "Mega Planet",
+            "address": "Ташкент, ул. Примерная, 1",
+            "company": venue,
+            "phone": "+998901234567",
+        }
+
+        response = self.client.post("/partners/", data)  
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Application.objects.count(), 1)
