@@ -27,10 +27,11 @@ class ApplicationFormTests(TestCase):
             "name": "Mega Planet",
             "address": "Ташкент, ул. Примерная, 1",
             "company": "Mall",
-            "phone": "+998901234567",
+            "phone": "+998 901234567",
         }
 
         response = self.client.post("/partners/", data)  
+        if response.context:print(response.context["form"].errors)
 
         self.assertEqual(response.status_code, 302)
         self.assertEqual(Application.objects.count(), 1)

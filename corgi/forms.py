@@ -12,7 +12,13 @@ class ApplicationForm(ModelForm):
         model = Application
         fields = ['name', 'phone', 'address', 'company']
 
+    def clean_phone(self):
+        return normalize_phone(self.cleaned_data['phone'])
+
 class HelpForm(ModelForm):
     class Meta:
         model = Help
         fields = ['what_happened', 'address', 'phone', 'comment']
+
+    def clean_phone(self):
+        return normalize_phone(self.cleaned_data['phone'])
