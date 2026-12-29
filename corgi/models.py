@@ -19,7 +19,7 @@ HelpChoices = {
     "not_dispensed": "Оплата прошла но автомат не выдал товар",
     "payment_error": "Не могу оплатить: Ошибка QR-оплаты",
     "machine_off": "Аппарат выключен",
-    "Else": "Другая проблемма"
+    "Else": "Другая проблема"
 }
 
 class Location(models.Model):
