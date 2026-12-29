@@ -19,3 +19,5 @@ media/
 # настройки редактора
 .vscode/
 .idea/
+
+data.json
