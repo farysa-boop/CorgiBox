@@ -8,6 +8,16 @@
     --border: #2c2c30;
 }
 
+/* ===== Светлая тема ===== */
+html[data-theme="light"] {
+    --bg: #faf7f3;
+    --surface: #ffffff;
+    --text: #1f1c19;
+    --muted: #6b655e;
+    --accent: #c25000;
+    --border: #e6dfd6;
+}
+
 /* ===== Основа ===== */
 body {
     margin: 0;
@@ -464,4 +474,44 @@ html {
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+
+/* ===== Переключатель темы ===== */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    width: 56px;
+    height: 30px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--bg);
+    cursor: pointer;
+}
+
+.theme-toggle::before {
+    content: '🌙';
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    font-size: 12px;
+    transition: transform 0.25s;
+}
+
+html[data-theme="light"] .theme-toggle::before {
+    content: '☀️';
+    transform: translateX(26px);
+}
+
+/* снег и карта в светлой теме */
+html[data-theme="light"] .snow span {
+    background-color: #a9c1d9;
+}
+
+html[data-theme="light"] .leaflet-tile-pane {
+    filter: none;
 }
