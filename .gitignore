@@ -21,3 +21,5 @@ media/
 .idea/
 
 data.json
+
+*.dump
